@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cours interactif d'électricité pour les concours de génie et de l'École normale supérieure en Haïti." />
+  <title>Électricité Concours Haïti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <a href="#accueil" class="brand" aria-label="Accueil">
+      <span class="brand-icon" aria-hidden="true">⚡</span>
+      <span>
+        <strong>Électricité Concours Haïti</strong>
+        <small>Génie • ENS • Sciences appliquées</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#programme">Programme</a>
+      <a href="#cours">Cours</a>
+      <a href="#examens">Examens</a>
+      <a href="#formulaire">Formules</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Activer le mode sombre">🌙</button>
+      <button class="icon-btn mobile-only" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
+    <a href="#programme">Programme</a>
+    <a href="#cours">Cours</a>
+    <a href="#examens">Examens</a>
+    <a href="#formulaire">Formules</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <span class="eyebrow">Préparation intensive aux concours universitaires</span>
+        <h1>Maîtrisez l’électricité, du principe fondamental au problème de concours.</h1>
+        <p>
+          Un cours progressif, interactif et adapté aux candidats des facultés de génie et de l’École normale supérieure en Haïti.
+        </p>
+        <div class="hero-actions">
+          <a href="#cours" class="btn primary">Commencer le cours</a>
+          <button class="btn secondary" id="continueBtn">Continuer ma progression</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>20</strong><span>modules</span></div>
+          <div><strong>100+</strong><span>questions</span></div>
+          <div><strong>3</strong><span>examens blancs</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration d'un circuit électrique">
+        <svg viewBox="0 0 520 420" role="img" aria-labelledby="circuitTitle circuitDesc">
+          <title id="circuitTitle">Circuit électrique simplifié</title>
+          <desc id="circuitDesc">Une pile, un interrupteur, une résistance et une lampe reliés par des fils.</desc>
+          <rect x="25" y="25" width="470" height="370" rx="28" class="svg-panel" />
+          <path d="M95 215 H180 M240 215 H345 M405 215 H440 V305 H95 V215" class="wire" />
+          <line x1="180" y1="180" x2="180" y2="250" class="battery-short" />
+          <line x1="215" y1="165" x2="215" y2="265" class="battery-long" />
+          <circle cx="375" cy="215" r="30" class="lamp" />
+          <path d="M355 195 L395 235 M395 195 L355 235" class="lamp-filament" />
+          <circle cx="440" cy="305" r="7" class="node" />
+          <circle cx="95" cy="305" r="7" class="node" />
+          <path d="M280 215 l18 -22 l18 44 l18 -44 l18 44" class="resistor" />
+          <text x="145" y="135">Générateur</text>
+          <text x="322" y="135">Lampe</text>
+          <text x="270" y="275">Résistance</text>
+          <text x="150" y="350">Circuit fermé : le courant circule</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="dashboard section" aria-labelledby="progressTitle">
+      <div class="section-heading compact">
+        <div>
+          <span class="eyebrow">Votre parcours</span>
+          <h2 id="progressTitle">Tableau de progression</h2>
+        </div>
+        <button class="text-btn" id="resetProgress">Réinitialiser</button>
+      </div>
+      <div class="dashboard-grid">
+        <article class="progress-card wide">
+          <div class="progress-topline"><span>Progression globale</span><strong id="progressPercent">0 %</strong></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p id="progressMessage">Commencez par le module 0 pour consolider vos bases.</p>
+        </article>
+        <article class="metric-card"><span>Chapitres terminés</span><strong id="completedCount">0 / 20</strong></article>
+        <article class="metric-card"><span>Score moyen</span><strong id="averageScore">0 %</strong></article>
+        <article class="metric-card"><span>Quiz complétés</span><strong id="quizCount">0</strong></article>
+      </div>
+    </section>
+
+    <section class="section" id="programme">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Plan de formation</span>
+          <h2>Programme complet</h2>
+        </div>
+        <p>Une progression logique : outils mathématiques, électrostatique, circuits, énergie, électromagnétisme et examens.</p>
+      </div>
+      <div class="program-grid" id="programGrid"></div>
+    </section>
+
+    <section class="section course-section" id="cours">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Apprendre et pratiquer</span>
+          <h2>Modules de cours</h2>
+        </div>
+        <div class="search-box">
+          <label for="courseSearch" class="sr-only">Rechercher un chapitre</label>
+          <input id="courseSearch" type="search" placeholder="Rechercher : Ohm, puissance, condensateur…" />
+        </div>
+      </div>
+      <div class="course-layout">
+        <aside class="course-sidebar" aria-label="Liste des modules">
+          <div id="moduleList"></div>
+        </aside>
+        <section class="lesson-panel" id="lessonPanel" aria-live="polite"></section>
+      </div>
+    </section>
+
+    <section class="section formula-section" id="formulaire">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Révision rapide</span>
+          <h2>Formulaire essentiel</h2>
+        </div>
+        <button class="btn secondary" onclick="window.print()">Imprimer la fiche</button>
+      </div>
+      <div class="formula-grid" id="formulaGrid"></div>
+    </section>
+
+    <section class="section exams-section" id="examens">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Simulation</span>
+          <h2>Examens blancs</h2>
+        </div>
+        <p>Travaillez sous contrainte de temps et obtenez une correction immédiate.</p>
+      </div>
+      <div class="exam-grid" id="examGrid"></div>
+      <div class="exam-runner hidden" id="examRunner"></div>
+    </section>
+
+    <section class="section method-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Méthode concours</span>
+          <h2>La stratégie en 6 étapes</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article><span>1</span><h3>Lire</h3><p>Repérez exactement ce que l’énoncé demande.</p></article>
+        <article><span>2</span><h3>Extraire</h3><p>Écrivez les données avec leurs unités.</p></article>
+        <article><span>3</span><h3>Convertir</h3><p>Passez toutes les valeurs au Système international.</p></article>
+        <article><span>4</span><h3>Choisir</h3><p>Sélectionnez la loi qui relie les données à l’inconnue.</p></article>
+        <article><span>5</span><h3>Calculer</h3><p>Remplacez les symboles par les nombres, puis calculez.</p></article>
+        <article><span>6</span><h3>Vérifier</h3><p>Contrôlez l’unité, le signe et l’ordre de grandeur.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Électricité Concours Haïti</strong> — Support pédagogique interactif.</p>
+    <p>Les manipulations électriques réelles doivent être effectuées hors tension et sous la supervision d’une personne qualifiée.</p>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+</body>
+</html>
